@@ -1,0 +1,41 @@
+[project]
+name = "cst463"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "datasets>=4.0.0",
+    "graphviz>=0.21",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.1",
+    "pandas>=3.0.5",
+    "pillow>=10.0",
+    "plotly>=7.0.0",
+    "pytest>=9.1.1",
+    "scikit-learn>=1.7.2",
+    "shinylive>=0.8.11",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
+]
+
+[project.optional-dependencies]
+course-management = [
+    "colorama>=0.4.6",
+    "gitpython>=3.1.51",
+    "jinja2>=3.1.6",
+    "pygithub>=2.9.1",
+    "pyyaml>=6.0.2",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[tool.setuptools]
+py-modules = []
